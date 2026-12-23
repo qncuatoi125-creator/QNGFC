@@ -1608,38 +1608,5 @@
     // Boot
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
-  <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
-  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCDr5Hbmp4KwgtixmbCmxaNofHKLz9xVHU",
-    authDomain: "qng-fc-ngquang17.firebaseapp.com",
-    projectId: "qng-fc-ngquang17",
-    storageBucket: "qng-fc-ngquang17.firebasestorage.app",
-    messagingSenderId: "276795958366",
-    appId: "1:276795958366:web:2771d42bb0e3ec5be980cf"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  // Gắn các hàm ra window để nút trên trang gọi được
-  window.fbAuth = auth;
-  window.fbDb = db;
-  window.loginAdmin = (email, password) => signInWithEmailAndPassword(auth, email, password);
-  window.logoutAdmin = () => signOut(auth);
-  window.saveQngData = (data) => setDoc(doc(db, "qng", "seasonData"), data, { merge: true });
-  window.loadQngData = async () => {
-    const snap = await getDoc(doc(db, "qng", "seasonData"));
-    return snap.exists() ? snap.data() : null;
-  };
-
-  onAuthStateChanged(auth, (user) => {
-    document.body.dataset.isAdmin = user ? "true" : "false";
-  });
-</script>
 </body>
 </html>
